@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent, type ReactNode } from "react";
-import type { EpisodeGenerationResult, StoryContext } from "@/lib/episode/types";
+import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import type { EpisodeGenerationResult, EpisodePackage, StoryContext } from "@/lib/episode/types";
 import type {
 	AssetGenerationResult,
 	ImageAssetRecord,
@@ -309,6 +309,43 @@ export default function Home() {
 		}
 	}
 
+	async function handleUploadPackage(event: ChangeEvent<HTMLInputElement>) {
+		const input = event.target;
+		const file = input.files?.[0];
+		if (!file) {
+			return;
+		}
+
+		setAssetGenerationResult(null);
+		setRetrievalResult(null);
+		setAssetError(null);
+		setEpisodeError(null);
+
+		try {
+			const parsed = JSON.parse(await file.text()) as Partial<EpisodePackage>;
+			const problems: string[] = [];
+			if (!parsed.brief?.normalizedKey) problems.push("brief.normalizedKey");
+			if (!parsed.storyContext) problems.push("storyContext");
+			if (!Array.isArray(parsed.scenePrompts) || parsed.scenePrompts.length === 0) {
+				problems.push("scenePrompts");
+			}
+			if (!parsed.thumbnailPrompt) problems.push("thumbnailPrompt");
+
+			if (problems.length > 0) {
+				setResult(null);
+				setEpisodeError(`Uploaded file is not a valid episode package. Missing: ${problems.join(", ")}.`);
+				return;
+			}
+
+			setResult({ status: "complete", package: parsed as EpisodePackage });
+		} catch {
+			setResult(null);
+			setEpisodeError("Uploaded file is not valid JSON.");
+		} finally {
+			input.value = "";
+		}
+	}
+
 	async function handleGenerateAssets() {
 		if (!result || result.status !== "complete") {
 			return;
@@ -471,6 +508,21 @@ export default function Home() {
 								>
 									{isGeneratingEpisode ? "Generating Story Context..." : "Generate Episode Package"}
 								</button>
+								<div className="border-t border-white/10 pt-4">
+									<label
+										htmlFor="package-upload"
+										className="block text-xs font-semibold uppercase tracking-[0.24em] text-cyan-100/80"
+									>
+										Or upload a ready-made episode package (.json)
+									</label>
+									<input
+										id="package-upload"
+										type="file"
+										accept="application/json,.json"
+										onChange={handleUploadPackage}
+										className="mt-2 block w-full text-sm text-slate-300 file:mr-4 file:rounded-2xl file:border-0 file:bg-cyan-300 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-950 hover:file:bg-cyan-200"
+									/>
+								</div>
 							</div>
 						</form>
 					</div>

@@ -1,0 +1,71 @@
+{
+  "brief": {
+    "location": "A black void that appears to be outer space",
+    "era": "1960s space race",
+    "atmosphere": "vast, lonely, awe-inspiring",
+    "normalizedKey": "a-black-void-that-appears-to-be-outer-space--1960s-space-race--vast-lonely-awe-inspiring"
+  },
+  "storyContext": {
+    "characters": [
+      {
+        "name": "The Astronaut",
+        "appearance": "Lone figure in a white 1960s-style pressurized spacesuit with a bulky backpack and a rounded helmet with a gold-tinted reflective visor; face never visible; mostly motionless, floating"
+      }
+    ],
+    "setting": "Pure black emptiness with no stars, planet, floor or horizon; it appears to be outer space but cannot be confirmed",
+    "era": "1960s space race aesthetic",
+    "lightingAndPalette": "Near-total black frame. A single hard white light from one side creates a thin bright rim on the suit and deep shadow on the other; cold white, with only faint warmth at the very edges at the peak",
+    "props": [
+      "1960s pressurized suit",
+      "gold-tinted curved visor",
+      "backpack life-support unit"
+    ],
+    "artStyle": "Photorealistic cinematic still, 35mm anamorphic feel, extreme negative space, subtle film grain, no text"
+  },
+  "title": "The Meaning of Life, Part One",
+  "script": "Silence, then breathing inside a helmet. An astronaut floats in darkness with nothing to measure against. Close on the visor, breath fogging the glass. A thin white sliver of light breaks across it. The light grows; the sun clears the edge of a planet. From nothing to something, from lost to found.",
+  "scenePrompts": [
+    {
+      "order": 1,
+      "prompt": "Wide locked-off frame of pure black. The astronaut floats small in the center, seen from behind, back to camera, facing deeper into the dark. Faint cold white rim light on the edge of the helmet and backpack. Enormous negative space, no stars."
+    },
+    {
+      "order": 2,
+      "prompt": "The astronaut in profile, turned about 90 degrees, floating in pure black. Hard white rim light traces the helmet curve and backpack edge from one side; the other side falls into deep shadow. The 1960s suit silhouette is clear. No stars, no horizon."
+    },
+    {
+      "order": 3,
+      "prompt": "The astronaut mid slow rotation in the black void, three-quarter view turning from the dark toward the camera, weightless drift, soft cold rim light on one edge, mostly black frame."
+    },
+    {
+      "order": 4,
+      "prompt": "Extreme close-up of the helmet visor from the front: dark gold-tinted curved glass, faint breath fog blooming on the inside of the glass, almost no light, a hint of metal helmet ring, shallow depth of field."
+    },
+    {
+      "order": 5,
+      "prompt": "Same visor close-up as a razor-thin white sliver of light sweeps across the curved glass with a crisp lens flare and long streaks, like the sun clearing the edge of a planet. Cold bright white at the peak, tiny warmth at the edges, frame still mostly black."
+    }
+  ],
+  "thumbnailPrompt": "Tiny astronaut in a 1960s suit floating in an enormous black void as a thin white sliver of light grazes the edge of the helmet. Cinematic, vast, awe-inspiring, huge negative space.",
+  "shortFormClipIdeas": [
+    {
+      "order": 1,
+      "idea": "Slow push-in on the visor as breath fog fades and the white sliver of light sweeps across the glass."
+    },
+    {
+      "order": 2,
+      "idea": "The astronaut drifting in silence, a hard rim light appearing on his shoulder."
+    }
+  ],
+  "description": "The Meaning of Life, Part One. An astronaut floats in darkness and waits for the light. A Ground Control Observatory episode.",
+  "tags": [
+    "Ground Control Observatory",
+    "astronaut",
+    "space",
+    "short film",
+    "cinematic",
+    "AI generated",
+    "anthology"
+  ],
+  "generatorVersion": "manual-episode-1"
+}
